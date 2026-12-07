@@ -1,0 +1,32 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Narrative Workflow",
+  "theme": "brand",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "Stage",
+  "nav": "three-part bar",
+  "footer": "mast",
+  "imagery": "user footage stills 3, user poster crop 1, hero loop from user video",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "workflow/stage/three-part/mast/brand/rows",
+  "sections": [
+   "Hero (Stage, packing-line loop)",
+   "Split statement + facts",
+   "Rows (six services)",
+   "Steps (four factory stages)",
+   "Band (navy, home service split)",
+   "Split (two videos)",
+   "Rail (flyers)",
+   "Form + details + map",
+   "Footer mast"
+  ],
+  "signature": "the client own sachet line running in the hero",
+  "waived": [],
+  "prompt": "pure water factory setup, water treatment and borehole contractor in Ogun State, Nigeria; job: hire",
+  "date": "2026-12-07"
+ }
+]

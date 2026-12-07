@@ -90,3 +90,34 @@
     sx = null;
   });
 })();
+
+// Hero loop: plays only on screen, pauses on hover/focus, honours reduced motion,
+// never interrupts a project video the visitor started, and has a visible pause button.
+(function () {
+  var fig = document.querySelector('[data-loop]');
+  if (!fig) return;
+  var video = fig.querySelector('video');
+  var btn = fig.querySelector('[data-loop-toggle]');
+  if (!video || !btn) return;
+  var s = { seen: false, hover: false, focus: false, held: window.matchMedia('(prefers-reduced-motion: reduce)').matches };
+
+  function otherPlaying() {
+    return Array.prototype.some.call(document.querySelectorAll('video'), function (v) {
+      return v !== video && !v.paused && !v.ended;
+    });
+  }
+  function sync() {
+    var run = s.seen && !s.hover && !s.focus && !s.held && !otherPlaying();
+    fig.classList.toggle('is-running', run);
+    if (run) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else { video.pause(); }
+    btn.textContent = s.held ? 'Play' : 'Pause';
+    btn.setAttribute('aria-pressed', s.held ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { s.held = !s.held; sync(); });
+  [['pointerenter', 'hover', true], ['pointerleave', 'hover', false], ['focusin', 'focus', true], ['focusout', 'focus', false]].forEach(function (t) {
+    fig.addEventListener(t[0], function () { s[t[1]] = t[2]; sync(); });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { s.seen = e[0].isIntersecting; sync(); }).observe(fig);
+  } else { s.seen = true; sync(); }
+})();
